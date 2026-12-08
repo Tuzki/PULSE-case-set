@@ -9,10 +9,10 @@
   "capture_sha256": "7ff695f62e17a992e2ee2f20f17701971fe21d78978ef64f7b6cf3ccbea3b423",
   "capture_name": "CaseSet_rohm_a021_d_vienna_pfc",
   "capture_changes": [
-    "模型名称改为唯一标识；保留原始 Test_time 表达式",
-    "将原厂三个 Scope 的同一批信号改接顶层输出，包含 4 路原有温度信号",
-    "从 Iin1/Iin2/Iin3 原有观测输出各增加一个纯观测分支",
-    "所有原厂电气、控制、参数、初值、探针及其信号源保持不变"
+    "\u6a21\u578b\u540d\u79f0\u6539\u4e3a\u552f\u4e00\u6807\u8bc6\uff1b\u4fdd\u7559\u539f\u59cb Test_time \u8868\u8fbe\u5f0f",
+    "\u5c06\u539f\u5382\u4e09\u4e2a Scope \u7684\u540c\u4e00\u6279\u4fe1\u53f7\u6539\u63a5\u9876\u5c42\u8f93\u51fa\uff0c\u5305\u542b 4 \u8def\u539f\u6709\u6e29\u5ea6\u4fe1\u53f7",
+    "\u4ece Iin1/Iin2/Iin3 \u539f\u6709\u89c2\u6d4b\u8f93\u51fa\u5404\u589e\u52a0\u4e00\u4e2a\u7eaf\u89c2\u6d4b\u5206\u652f",
+    "\u6240\u6709\u539f\u5382\u7535\u6c14\u3001\u63a7\u5236\u3001\u53c2\u6570\u3001\u521d\u503c\u3001\u63a2\u9488\u53ca\u5176\u4fe1\u53f7\u6e90\u4fdd\u6301\u4e0d\u53d8"
   ],
   "csv_grid_seconds": 1e-06,
   "channels": [
@@ -187,11 +187,11 @@
       "sha256": "7e7f905bf7e00acc2d9f6f5d7264fc694ab949e4bdb2cf3cc8ee0c9a8a47f4fc"
     }
   ],
-  "pulse_status": "历史已转换输入；验收范围见 provenance.json",
+  "pulse_status": "\u5386\u53f2\u5df2\u8f6c\u6362\u8f93\u5165\uff1b\u9a8c\u6536\u8303\u56f4\u89c1 provenance.json",
   "pulse_default_tran": [
     ".TRAN T_END=0.5 SAVE_DT=1u"
   ],
-  "conditions_note": "CSV 来自原厂控制条件。A002 的 PULSE 为既有 20 us ZOH 转换，不能把原厂连续控制 CSV 当作同模型精度基准。PULSE 默认窗口可能短于原厂全时长；收录不表示全时长 PULSE 验收。",
+  "conditions_note": "CSV \u6765\u81ea\u539f\u5382\u63a7\u5236\u6761\u4ef6\u3002A002 \u7684 PULSE \u4e3a\u65e2\u6709 20 us ZOH \u8f6c\u6362\uff0c\u4e0d\u80fd\u628a\u539f\u5382\u8fde\u7eed\u63a7\u5236 CSV \u5f53\u4f5c\u540c\u6a21\u578b\u7cbe\u5ea6\u57fa\u51c6\u3002PULSE \u9ed8\u8ba4\u7a97\u53e3\u53ef\u80fd\u77ed\u4e8e\u539f\u5382\u5168\u65f6\u957f\uff1b\u6536\u5f55\u4e0d\u8868\u793a\u5168\u65f6\u957f PULSE \u9a8c\u6536\u3002",
   "historical_acceptance": {
     "status": "COMPLETED",
     "compared_seconds": 0.002,
@@ -271,58 +271,30 @@
     }
   ],
   "csv_run_date": "2026-11-01 00:50:26 +0800",
-  "csv_source": "本次新执行的原厂物理/控制模型观测副本",
+  "csv_source": "\u672c\u6b21\u65b0\u6267\u884c\u7684\u539f\u5382\u7269\u7406/\u63a7\u5236\u6a21\u578b\u89c2\u6d4b\u526f\u672c",
   "plecs_simulate_rpc_seconds": 331.6879284000024,
-  "csv_samples": 500001,
+  "csv_samples": 300001,
   "csv_actual_end_seconds": 0.5,
   "csv_exports": [
     {
       "file": "plecs/waveforms_001.csv",
       "sha256": "5ca30a6aa2fe8bf4d8994c3035395e91888c65a0746cbe91346c0572b6e8003f",
-      "bytes": 34043934,
-      "rows": 100000,
-      "start_seconds": 0.0,
-      "end_seconds": 0.09999899999999999
+      "samples": 100000
     },
     {
       "file": "plecs/waveforms_002.csv",
       "sha256": "bf326970bc9167c5838fab9ea69d451d0e38fadc51803c9d6403af25855816f4",
-      "bytes": 33708272,
-      "rows": 100000,
-      "start_seconds": 0.09999999999999999,
-      "end_seconds": 0.19999899999999998
+      "samples": 100000
     },
     {
       "file": "plecs/waveforms_003.csv",
       "sha256": "b89ea19bc16bdc05da5116269d8cb66f6cfb3887c91eca529af0f1a31f9389d0",
-      "bytes": 33871121,
-      "rows": 100000,
-      "start_seconds": 0.19999999999999998,
-      "end_seconds": 0.29999899999999996
+      "samples": 100000
     },
     {
       "file": "plecs/waveforms_004.csv",
-      "sha256": "e44cddd86dc702ea93071e5b8bd9d81cfbbd024605a79fcc07969b6ba8d41a34",
-      "bytes": 33945331,
-      "rows": 100000,
-      "start_seconds": 0.3,
-      "end_seconds": 0.399999
-    },
-    {
-      "file": "plecs/waveforms_005.csv",
-      "sha256": "534ab89dde2d5cce5d36658696513b93b2221a83fa8c73341a2b14176bc8be37",
-      "bytes": 33945052,
-      "rows": 100000,
-      "start_seconds": 0.39999999999999997,
-      "end_seconds": 0.49999899999999997
-    },
-    {
-      "file": "plecs/waveforms_006.csv",
-      "sha256": "9bad8ddbf3cee11b1dd7364ef119adb8d458aca7f59632aafe29769e0533f5de",
-      "bytes": 522,
-      "rows": 1,
-      "start_seconds": 0.5,
-      "end_seconds": 0.5
+      "sha256": "f50d43d91857f8a9d7ffd656f4a081eb9a41f81fc7bd22bbe5b6a958563b7448",
+      "samples": 1
     }
   ],
   "plecs_version": "4.8.2",
@@ -353,5 +325,7 @@
       "bytes": 9910369,
       "sha256": "dc5a637da861a071ecba190aa5ab38723e6614e93c2f5e3d7cc81f1850ed64b4"
     }
-  ]
+  ],
+  "trimmed_from_s": 0.5,
+  "trimmed_to_s": 0.3
 }
