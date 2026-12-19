@@ -1,0 +1,1583 @@
+Plecs {
+  Name          "implicit_vectorization"
+  Version       "4.7"
+  CircuitModel  "ContStateSpace"
+  StartTime     "0"
+  TimeSpan      "0.1"
+  Timeout       ""
+  Solver        "radau"
+  MaxStep       "1e-6"
+  InitStep      "-1"
+  FixedStep     "1e-3"
+  Refine        "1"
+  ZCStepSize    "1e-9"
+  RelTol        "1e-5"
+  AbsTol        "-1"
+  TurnOnThreshold "0"
+  SyncFixedStepTasks "2"
+  UseSingleCommonBaseRate "2"
+  LossVariableLimitExceededMsg "3"
+  NegativeSwitchLossMsg "3"
+  DivisionByZeroMsg "2"
+  StiffnessDetectionMsg "2"
+  MaxConsecutiveZCs "1000"
+  AlgebraicLoopWithStateMachineMsg "2"
+  AssertionAction "1"
+  InitializationCommands ""
+  InitialState  "1"
+  SystemState   ""
+  TaskingMode   "1"
+  TaskConfigurations ""
+  CodeGenParameterInlining "2"
+  CodeGenFloatingPointFormat "2"
+  CodeGenAbsTimeUsageMsg "3"
+  CodeGenBaseName ""
+  CodeGenOutputDir ""
+  CodeGenExtraOpts ""
+  CodeGenTarget "Generic"
+  CodeGenTargetSettings ""
+  ExtendedMatrixPrecision "1"
+  MatrixSignificanceCheck "2"
+  EnableStateSpaceSplitting "2"
+  DisplayStateSpaceSplitting "1"
+  DiscretizationMethod "2"
+  ExternalModeSettings ""
+  AlgebraicLoopMethod "1"
+  AlgebraicLoopTolerance "1e-6"
+  ScriptsDialogGeometry ""
+  ScriptsDialogSplitterPos "0"
+  Schematic {
+    Location      [0, 53; 1031, 780]
+    ZoomFactor    1
+    SliderPosition [0, 0]
+    ShowBrowser   off
+    BrowserWidth  209
+    Component {
+      Type          DCVoltageSource
+      Name          "V_dc3"
+      Show          off
+      Position      [80, 185]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+      Parameter {
+        Variable      "V"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          WireSelector
+      Name          "Wire\nSelector"
+      Show          off
+      Position      [205, 160]
+      Direction     left
+      Flipped       off
+      LabelPosition north
+      Parameter {
+        Variable      "InputWidth"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "OutputIndices"
+        Value         "[1 1 1]"
+        Show          off
+      }
+    }
+    Component {
+      Type          WireSelector
+      Name          "Wire\nSelector1"
+      Show          off
+      Position      [110, 160]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "InputWidth"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "OutputIndices"
+        Value         "[1 1 1]"
+        Show          off
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R_vp"
+      Show          off
+      Position      [155, 160]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Parameter {
+        Variable      "R"
+        Value         "[1 2 3]"
+        Show          on
+      }
+    }
+    Component {
+      Type          DCVoltageSource
+      Name          "V_dc4"
+      Show          off
+      Position      [390, 185]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+      Parameter {
+        Variable      "V"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R_ip3"
+      Show          off
+      Position      [560, 185]
+      Direction     down
+      Flipped       on
+      LabelPosition west
+      Parameter {
+        Variable      "R"
+        Value         "3"
+        Show          on
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R_ip2"
+      Show          off
+      Position      [505, 185]
+      Direction     down
+      Flipped       on
+      LabelPosition west
+      Parameter {
+        Variable      "R"
+        Value         "2"
+        Show          on
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R_ip1"
+      Show          off
+      Position      [450, 185]
+      Direction     down
+      Flipped       on
+      LabelPosition west
+      Parameter {
+        Variable      "R"
+        Value         "1"
+        Show          on
+      }
+    }
+    Component {
+      Type          WireMux
+      Name          "WMux2"
+      Show          off
+      Position      [135, 285]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Width"
+        Value         "[1 3]"
+        Show          on
+      }
+    }
+    Component {
+      Type          WireMux
+      Name          "WMux3"
+      Show          off
+      Position      [205, 285]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Parameter {
+        Variable      "Width"
+        Value         "[3 1]"
+        Show          on
+      }
+    }
+    Component {
+      Type          DCVoltageSource
+      Name          "V_dc1"
+      Show          off
+      Position      [80, 320]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+      Parameter {
+        Variable      "V"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R28"
+      Show          off
+      Position      [170, 320]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "R"
+        Value         "[1 2 3]"
+        Show          on
+      }
+    }
+    Component {
+      Type          DCVoltageSource
+      Name          "V_dc6"
+      Show          off
+      Position      [390, 320]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+      Parameter {
+        Variable      "V"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R37"
+      Show          off
+      Position      [480, 285]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Parameter {
+        Variable      "R"
+        Value         "2"
+        Show          on
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R39"
+      Show          off
+      Position      [440, 285]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Parameter {
+        Variable      "R"
+        Value         "1"
+        Show          on
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R40"
+      Show          off
+      Position      [520, 285]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Parameter {
+        Variable      "R"
+        Value         "3"
+        Show          on
+      }
+    }
+    Component {
+      Type          WireMux
+      Name          "WMux"
+      Show          off
+      Position      [130, 425]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Width"
+        Value         "[1 2]"
+        Show          on
+      }
+    }
+    Component {
+      Type          WireMux
+      Name          "WMux1"
+      Show          off
+      Position      [285, 425]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Parameter {
+        Variable      "Width"
+        Value         "[2 1]"
+        Show          on
+      }
+    }
+    Component {
+      Type          DCVoltageSource
+      Name          "V_dc"
+      Show          off
+      Position      [80, 460]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+      Parameter {
+        Variable      "V"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R18"
+      Show          off
+      Position      [210, 470]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "R"
+        Value         "[1 2 0.1 0.2]"
+        Show          on
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R19"
+      Show          off
+      Position      [210, 425]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Parameter {
+        Variable      "R"
+        Value         "[1 2 3]"
+        Show          on
+      }
+    }
+    Component {
+      Type          WireSelector
+      Name          "Wire\nSelector4"
+      Show          off
+      Position      [150, 470]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "InputWidth"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "OutputIndices"
+        Value         "[1 1 2 2]"
+        Show          off
+      }
+    }
+    Component {
+      Type          DCVoltageSource
+      Name          "V_dc5"
+      Show          off
+      Position      [390, 460]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+      Parameter {
+        Variable      "V"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R24"
+      Show          off
+      Position      [550, 435]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Parameter {
+        Variable      "R"
+        Value         "0.2"
+        Show          on
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R26"
+      Show          off
+      Position      [550, 415]
+      Direction     left
+      Flipped       off
+      LabelPosition north
+      Parameter {
+        Variable      "R"
+        Value         "0.1"
+        Show          on
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R30"
+      Show          off
+      Position      [465, 435]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Parameter {
+        Variable      "R"
+        Value         "2"
+        Show          on
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R32"
+      Show          off
+      Position      [465, 415]
+      Direction     left
+      Flipped       off
+      LabelPosition north
+      Parameter {
+        Variable      "R"
+        Value         "1"
+        Show          on
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R33"
+      Show          off
+      Position      [420, 425]
+      Direction     left
+      Flipped       off
+      LabelPosition north
+      Parameter {
+        Variable      "R"
+        Value         "1"
+        Show          on
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R34"
+      Show          off
+      Position      [510, 425]
+      Direction     left
+      Flipped       off
+      LabelPosition north
+      Parameter {
+        Variable      "R"
+        Value         "2"
+        Show          on
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R38"
+      Show          off
+      Position      [585, 465]
+      Direction     down
+      Flipped       on
+      LabelPosition west
+      Parameter {
+        Variable      "R"
+        Value         "3"
+        Show          on
+      }
+    }
+    Component {
+      Type          WireSelector
+      Name          "Wire\nSelector5"
+      Show          off
+      Position      [270, 470]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Parameter {
+        Variable      "InputWidth"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "OutputIndices"
+        Value         "[1 1 2 2]"
+        Show          off
+      }
+    }
+    Component {
+      Type          DCVoltageSource
+      Name          "V_dc2"
+      Show          off
+      Position      [80, 600]
+      Direction     down
+      Flipped       on
+      LabelPosition east
+      Parameter {
+        Variable      "V"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R1"
+      Show          off
+      Position      [255, 600]
+      Direction     up
+      Flipped       off
+      LabelPosition east
+      Parameter {
+        Variable      "R"
+        Value         "[1 2]"
+        Show          on
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R2"
+      Show          off
+      Position      [130, 555]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "R"
+        Value         "[1 2]"
+        Show          on
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R7"
+      Show          off
+      Position      [200, 600]
+      Direction     up
+      Flipped       off
+      LabelPosition east
+      Parameter {
+        Variable      "R"
+        Value         "[1 2]"
+        Show          on
+      }
+    }
+    Component {
+      Type          DCVoltageSource
+      Name          "V_dc7"
+      Show          off
+      Position      [390, 640]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+      Parameter {
+        Variable      "V"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R3"
+      Show          off
+      Position      [515, 640]
+      Direction     down
+      Flipped       on
+      LabelPosition west
+      Parameter {
+        Variable      "R"
+        Value         "2"
+        Show          on
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R4"
+      Show          off
+      Position      [445, 615]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "R"
+        Value         "2"
+        Show          on
+      }
+    }
+    Component {
+      Type          DCVoltageSource
+      Name          "V_dc8"
+      Show          off
+      Position      [390, 575]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+      Parameter {
+        Variable      "V"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R5"
+      Show          off
+      Position      [550, 575]
+      Direction     up
+      Flipped       off
+      LabelPosition east
+      Parameter {
+        Variable      "R"
+        Value         "1"
+        Show          on
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R6"
+      Show          off
+      Position      [445, 550]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "R"
+        Value         "1"
+        Show          on
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R8"
+      Show          off
+      Position      [515, 575]
+      Direction     down
+      Flipped       on
+      LabelPosition west
+      Parameter {
+        Variable      "R"
+        Value         "1"
+        Show          on
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R9"
+      Show          off
+      Position      [550, 640]
+      Direction     up
+      Flipped       off
+      LabelPosition east
+      Parameter {
+        Variable      "R"
+        Value         "2"
+        Show          on
+      }
+    }
+    Component {
+      Type          Display
+      Name          "vectorized"
+      Show          off
+      Position      [745, 180]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-46, -31; 46, 31]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "4"
+        Show          off
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "vectorized1"
+      Show          off
+      Position      [660, 180]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "R_vp"
+        Path          ""
+        Signals       {"Resistor current"}
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "individual1"
+      Show          off
+      Position      [840, 180]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "R_ip1"
+        Path          ""
+        Signals       {"Resistor current"}
+      }
+      Probe {
+        Component     "R_ip2"
+        Path          ""
+        Signals       {"Resistor current"}
+      }
+      Probe {
+        Component     "R_ip3"
+        Path          ""
+        Signals       {"Resistor current"}
+      }
+    }
+    Component {
+      Type          Display
+      Name          "individual"
+      Show          off
+      Position      [925, 180]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-46, -31; 46, 31]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "4"
+        Show          off
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "vectorized2"
+      Show          off
+      Position      [660, 300]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "R28"
+        Path          ""
+        Signals       {"Resistor voltage"}
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "individual2"
+      Show          off
+      Position      [840, 300]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "R39"
+        Path          ""
+        Signals       {"Resistor voltage"}
+      }
+      Probe {
+        Component     "R37"
+        Path          ""
+        Signals       {"Resistor voltage"}
+      }
+      Probe {
+        Component     "R40"
+        Path          ""
+        Signals       {"Resistor voltage"}
+      }
+    }
+    Component {
+      Type          Display
+      Name          "vectorized3"
+      Show          off
+      Position      [745, 300]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-46, -31; 46, 31]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "4"
+        Show          off
+      }
+    }
+    Component {
+      Type          Display
+      Name          "individual3"
+      Show          off
+      Position      [925, 300]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-46, -31; 46, 31]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "4"
+        Show          off
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "vectorized4"
+      Show          off
+      Position      [660, 450]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "R19"
+        Path          ""
+        Signals       {"Resistor voltage"}
+      }
+      Probe {
+        Component     "R18"
+        Path          ""
+        Signals       {"Resistor voltage"}
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "individual4"
+      Show          off
+      Position      [840, 450]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "R33"
+        Path          ""
+        Signals       {"Resistor voltage"}
+      }
+      Probe {
+        Component     "R34"
+        Path          ""
+        Signals       {"Resistor voltage"}
+      }
+      Probe {
+        Component     "R38"
+        Path          ""
+        Signals       {"Resistor voltage"}
+      }
+      Probe {
+        Component     "R32"
+        Path          ""
+        Signals       {"Resistor voltage"}
+      }
+      Probe {
+        Component     "R30"
+        Path          ""
+        Signals       {"Resistor voltage"}
+      }
+      Probe {
+        Component     "R26"
+        Path          ""
+        Signals       {"Resistor voltage"}
+      }
+      Probe {
+        Component     "R24"
+        Path          ""
+        Signals       {"Resistor voltage"}
+      }
+    }
+    Component {
+      Type          Display
+      Name          "vectorized5"
+      Show          off
+      Position      [745, 450]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-46, -71; 46, 71]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "4"
+        Show          off
+      }
+    }
+    Component {
+      Type          Display
+      Name          "individual5"
+      Show          off
+      Position      [925, 450]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-46, -71; 46, 71]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "4"
+        Show          off
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "Probe"
+      Show          off
+      Position      [660, 610]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "R1"
+        Path          ""
+        Signals       {"Resistor current"}
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "Probe1"
+      Show          off
+      Position      [840, 610]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "R5"
+        Path          ""
+        Signals       {"Resistor current"}
+      }
+      Probe {
+        Component     "R3"
+        Path          ""
+        Signals       {"Resistor current"}
+      }
+    }
+    Component {
+      Type          Display
+      Name          "vectorized6"
+      Show          off
+      Position      [745, 610]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-46, -21; 46, 21]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "4"
+        Show          off
+      }
+    }
+    Component {
+      Type          Display
+      Name          "individual6"
+      Show          off
+      Position      [925, 610]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-46, -21; 46, 21]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "4"
+        Show          off
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Wire\nSelector1"
+      SrcTerminal   1
+      Points        [80, 160]
+      DstComponent  "V_dc3"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "V_dc3"
+      SrcTerminal   2
+      Points        [80, 215; 230, 215; 230, 160]
+      DstComponent  "Wire\nSelector"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R_vp"
+      SrcTerminal   2
+      DstComponent  "Wire\nSelector"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R_vp"
+      SrcTerminal   1
+      DstComponent  "Wire\nSelector1"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "V_dc4"
+      SrcTerminal   2
+      Points        [390, 215; 450, 215]
+      Branch {
+        Points        [505, 215]
+        Branch {
+          Points        [560, 215]
+          DstComponent  "R_ip3"
+          DstTerminal   2
+        }
+        Branch {
+          DstComponent  "R_ip2"
+          DstTerminal   2
+        }
+      }
+      Branch {
+        DstComponent  "R_ip1"
+        DstTerminal   2
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "V_dc4"
+      SrcTerminal   1
+      Points        [390, 155; 450, 155]
+      Branch {
+        Points        [505, 155]
+        Branch {
+          Points        [560, 155]
+          DstComponent  "R_ip3"
+          DstTerminal   1
+        }
+        Branch {
+          DstComponent  "R_ip2"
+          DstTerminal   1
+        }
+      }
+      Branch {
+        DstComponent  "R_ip1"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "WMux2"
+      SrcTerminal   1
+      DstComponent  "WMux3"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "WMux2"
+      SrcTerminal   2
+      Points        [80, 280]
+      DstComponent  "V_dc1"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R28"
+      SrcTerminal   2
+      Points        [100, 320; 100, 290]
+      DstComponent  "WMux2"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R28"
+      SrcTerminal   1
+      Points        [250, 320; 250, 280]
+      DstComponent  "WMux3"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "WMux3"
+      SrcTerminal   3
+      Points        [240, 290; 240, 350; 80, 350]
+      DstComponent  "V_dc1"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R39"
+      SrcTerminal   1
+      Points        [390, 285]
+      DstComponent  "V_dc6"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "V_dc6"
+      SrcTerminal   2
+      Points        [390, 355; 545, 355; 545, 285]
+      DstComponent  "R40"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R37"
+      SrcTerminal   1
+      DstComponent  "R39"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R40"
+      SrcTerminal   1
+      DstComponent  "R37"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Wire\nSelector4"
+      SrcTerminal   1
+      Points        [100, 470; 100, 430]
+      DstComponent  "WMux"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Wire\nSelector5"
+      SrcTerminal   1
+      Points        [325, 470; 325, 420]
+      DstComponent  "WMux1"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "WMux1"
+      SrcTerminal   3
+      Points        [315, 430; 315, 500; 80, 500]
+      DstComponent  "V_dc"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R18"
+      SrcTerminal   1
+      DstComponent  "Wire\nSelector5"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Wire\nSelector4"
+      SrcTerminal   2
+      DstComponent  "R18"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "WMux"
+      SrcTerminal   2
+      Points        [80, 420]
+      DstComponent  "V_dc"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R33"
+      SrcTerminal   1
+      Points        [390, 425]
+      DstComponent  "V_dc5"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R2"
+      SrcTerminal   2
+      Points        [80, 555]
+      DstComponent  "V_dc2"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R2"
+      SrcTerminal   1
+      Points        [200, 555]
+      Branch {
+        Points        [255, 555]
+        DstComponent  "R1"
+        DstTerminal   1
+      }
+      Branch {
+        DstComponent  "R7"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "V_dc2"
+      SrcTerminal   2
+      Points        [80, 645; 200, 645]
+      Branch {
+        Points        [255, 645]
+        DstComponent  "R1"
+        DstTerminal   2
+      }
+      Branch {
+        DstComponent  "R7"
+        DstTerminal   2
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R4"
+      SrcTerminal   2
+      Points        [390, 615]
+      DstComponent  "V_dc7"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R6"
+      SrcTerminal   2
+      Points        [390, 550]
+      DstComponent  "V_dc8"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R5"
+      SrcTerminal   1
+      Points        [550, 550; 515, 550]
+      Branch {
+        DstComponent  "R6"
+        DstTerminal   1
+      }
+      Branch {
+        DstComponent  "R8"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R5"
+      SrcTerminal   2
+      Points        [550, 600; 515, 600]
+      Branch {
+        Points        [390, 600]
+        DstComponent  "V_dc8"
+        DstTerminal   2
+      }
+      Branch {
+        DstComponent  "R8"
+        DstTerminal   2
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R9"
+      SrcTerminal   1
+      Points        [550, 615; 515, 615]
+      Branch {
+        DstComponent  "R4"
+        DstTerminal   1
+      }
+      Branch {
+        DstComponent  "R3"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R9"
+      SrcTerminal   2
+      Points        [550, 665; 515, 665]
+      Branch {
+        Points        [390, 665]
+        DstComponent  "V_dc7"
+        DstTerminal   2
+      }
+      Branch {
+        DstComponent  "R3"
+        DstTerminal   2
+      }
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "vectorized1"
+      SrcTerminal   1
+      DstComponent  "vectorized"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "individual1"
+      SrcTerminal   1
+      DstComponent  "individual"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "vectorized2"
+      SrcTerminal   1
+      DstComponent  "vectorized3"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "individual2"
+      SrcTerminal   1
+      DstComponent  "individual3"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R19"
+      SrcTerminal   1
+      DstComponent  "WMux"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R19"
+      SrcTerminal   2
+      DstComponent  "WMux1"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "V_dc5"
+      SrcTerminal   2
+      Points        [390, 495; 585, 495]
+      DstComponent  "R38"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "vectorized4"
+      SrcTerminal   1
+      DstComponent  "vectorized5"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R34"
+      SrcTerminal   2
+      Points        [530, 425]
+      Branch {
+        DstComponent  "R26"
+        DstTerminal   1
+      }
+      Branch {
+        DstComponent  "R24"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R38"
+      SrcTerminal   1
+      Points        [585, 425; 570, 425]
+      Branch {
+        DstComponent  "R26"
+        DstTerminal   2
+      }
+      Branch {
+        DstComponent  "R24"
+        DstTerminal   2
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R34"
+      SrcTerminal   1
+      Points        [485, 425]
+      Branch {
+        DstComponent  "R32"
+        DstTerminal   2
+      }
+      Branch {
+        DstComponent  "R30"
+        DstTerminal   2
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R33"
+      SrcTerminal   2
+      Points        [445, 425]
+      Branch {
+        DstComponent  "R32"
+        DstTerminal   1
+      }
+      Branch {
+        DstComponent  "R30"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "individual4"
+      SrcTerminal   1
+      DstComponent  "individual5"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Probe"
+      SrcTerminal   1
+      DstComponent  "vectorized6"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Probe1"
+      SrcTerminal   1
+      DstComponent  "individual6"
+      DstTerminal   1
+    }
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\"><span style=\" font-siz"
+"e:14px; font-weight:600;\">Vectorized Components</span></p></body></html>"
+      Position      [160, 100]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\"><span style=\" font-siz"
+"e:14px; font-weight:600;\">Non Vectorized Equivalent</span></p></body></html>"
+      Position      [475, 100]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\"><span style=\" font-siz"
+"e:14px; font-weight:600;\">Comparison</span></p></body></html>"
+      Position      [815, 100]
+    } 
+    RectangleAnnotation {
+      Position     [320, 185]
+      Width        560
+      Height       130
+      CornerRadius 3
+      Thickness    2
+      PenColor     4286611584
+      PenAlpha     1
+      BrushColor   10642217
+      BrushAlpha   0
+    } 
+    RectangleAnnotation {
+      Position     [320, 320]
+      Width        560
+      Height       110
+      CornerRadius 3
+      Thickness    2
+      PenColor     4286611584
+      PenAlpha     1
+      BrushColor   10642217
+      BrushAlpha   0
+    } 
+    RectangleAnnotation {
+      Position     [320, 455]
+      Width        560
+      Height       130
+      CornerRadius 3
+      Thickness    2
+      PenColor     4286611584
+      PenAlpha     1
+      BrushColor   10642217
+      BrushAlpha   0
+    } 
+    RectangleAnnotation {
+      Position     [320, 605]
+      Width        560
+      Height       140
+      CornerRadius 3
+      Thickness    2
+      PenColor     4286611584
+      PenAlpha     1
+      BrushColor   10642217
+      BrushAlpha   0
+    } 
+    Annotation {
+      Name          "<html><body>\n<p><span style=\" font-size:14px; font-weig"
+"ht:600;\">Examples for Implicit Vectorization of Circuits</span></p><"
+"/body></html>"
+      Position      [510, 35]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>vectorized</p></body></html>"
+      Position      [745, 220]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>individual components</p></body></html>"
+      Position      [930, 220]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>vectorized</p></body></html>"
+      Position      [740, 340]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>individual components</p></body></html>"
+      Position      [925, 340]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>vectorized</p></body></html>"
+      Position      [740, 530]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>individual components</p></body></html>"
+      Position      [925, 530]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>vectorized</p></body></html>"
+      Position      [745, 645]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>individual components</p></body></html>"
+      Position      [930, 645]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>current</p></body></html>"
+      Position      [660, 200]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>current</p></body></html>"
+      Position      [840, 200]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>current</p></body></html>"
+      Position      [660, 630]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>current</p></body></html>"
+      Position      [840, 630]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>voltages</p></body></html>"
+      Position      [660, 320]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>voltages</p></body></html>"
+      Position      [840, 320]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>voltages</p></body></html>"
+      Position      [660, 470]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>voltages</p></body></html>"
+      Position      [840, 470]
+    } 
+  }
+}
+DemoSignature "iAi06WqLyuTnVHQ56tVcfRR5XCCVGhZZOuqizSNLPk0="
