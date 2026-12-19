@@ -1,10 +1,10 @@
 # PLECS Examples 基准测试（Radau，最大步长 1 µs）
 
-**62 个模型全部跑到 100 ms**，累计仿真时长 6.20 s，计算耗时 **295.578 s**，同名 CSV 合计 **796.49 MB**。耗时最长的是 statcom_cascaded_h_bridge_converter，用时 49.092 s。
+**63 个模型全部跑到 100 ms**，累计仿真时长 6.30 s，计算耗时 **1,809.028 s**，同名 CSV 合计 **883.75 MB**。耗时最长的是 HVDC 模型，用时 1,513.450 s（约 25.2 分钟）。
 
 ## 统一配置与计时方法
 
-- Windows 上使用 PLECS Standalone 4.8.2，连续状态空间、Radau 刚性变步长，最大步长 1 µs，RelTol 为 1e-5，AbsTol 和 InitStep 自动，Refine 为 1，过零步长 1 ns。全桥串联谐振模型的导通阈值调整为 0 V，其余模型保留原值。本轮包含孤岛微电网，未纳入 HVDC。
+- Windows 上使用 PLECS Standalone 4.8.2，连续状态空间、Radau 刚性变步长，最大步长 1 µs，RelTol 为 1e-5，AbsTol 和 InitStep 自动，Refine 为 1，过零步长 1 ns。全桥串联谐振模型的导通阈值调整为 0 V，其余模型保留原值。本轮包含孤岛微电网和 HVDC。
 - 从 0 到 100 ms 每隔 1 µs 采样，各文件含 100,001 行数据。前 7 个成功导出的模型直接运行到 100 ms。为避免部分原生输出遗漏末点，其余导出调用将终止时间延后 1 ps，模型文件仍设为 100 ms。CSV 最后一个采样点均为 100 ms，无外推补点。
 - 串行单次计时，从调用 plecs.simulate 到返回，包含 PLECS 原生 CSV 写入。加载模型、合并各观测端口文件和回读校验不计时。仅累计成功的基准运行。1 MB = 1,000,000 字节。
 - 沿用上一轮观测通道，时间列不计入通道数。逐份核对表头、通道数、全部时间点和信号有限性。全零通道单列提示。完成仅表示仿真和数据完整，不能据此判定稳态或波形精度。缺少独立长时仿真数据，未估算 2% 稳态时间。
@@ -39,6 +39,7 @@
 | [frequency_response_of_passive_circuit](./frequency_response_of_passive_circuit.plecs) | 完成，全恒定，含全零 | 100 | 1 | [2.12](./frequency_response_of_passive_circuit.csv) | 0.522 |
 | [h_bridge_inverter_circuit](./h_bridge_inverter_circuit.plecs) | 完成 | 100 | 4 | [5.99](./h_bridge_inverter_circuit.csv) | 1.493 |
 | [half_bridge_llc_converter_with_analysis_tools](./half_bridge_llc_converter_with_analysis_tools.plecs) | 完成 | 100 | 4 | [9.67](./half_bridge_llc_converter_with_analysis_tools.csv) | 7.909 |
+| [hvdc_transmission_system_with_mmcs](./hvdc_transmission_system_with_mmcs.plecs) | 完成 | 100 | 45 | [87.26](./hvdc_transmission_system_with_mmcs.csv) | 1513.450 |
 | [inverter_with_cscript_based_modulator](./inverter_with_cscript_based_modulator.plecs) | 完成 | 100 | 4 | [6.61](./inverter_with_cscript_based_modulator.csv) | 2.138 |
 | [low_pass_filter_circuits](./low_pass_filter_circuits.plecs) | 完成 | 100 | 4 | [6.26](./low_pass_filter_circuits.csv) | 1.295 |
 | [microgrid_in_island_operation](./microgrid_in_island_operation.plecs) | 完成，含全零 | 100 | 34 | [58.23](./microgrid_in_island_operation.csv) | 31.076 |
@@ -75,7 +76,11 @@
 | [voltage_source_inverter_with_pre_charge](./voltage_source_inverter_with_pre_charge.plecs) | 完成 | 100 | 8 | [11.32](./voltage_source_inverter_with_pre_charge.csv) | 3.904 |
 | [watkins_johnson_converter](./watkins_johnson_converter.plecs) | 完成 | 100 | 3 | [5.94](./watkins_johnson_converter.csv) | 1.123 |
 | [z_source_inverter](./z_source_inverter.plecs) | 完成，含全零 | 100 | 28 | [41.53](./z_source_inverter.csv) | 9.987 |
-| **合计** | **62/62 完成** | **6,200** | **423** | **796.49** | **295.578** |
+| **合计** | **63/63 完成** | **6,300** | **468** | **883.75** | **1,809.028** |
+
+## HVDC 仿真结果
+
+[HVDC 模型](./hvdc_transmission_system_with_mmcs.plecs)保留每臂 38 个子模块，仿真窗口从原例的 300 ms 缩短到与其余案例一致的 100 ms，覆盖 5 个 50 Hz 工频周期。[导出的 CSV](./hvdc_transmission_system_with_mmcs.csv) 含 Electrical 示波器 4 个端口的 45 路信号，共 100,001 个采样点。末点为 100 ms，所有信号值均有限，无全零通道。
 
 ## 全桥串联谐振模型复测
 
