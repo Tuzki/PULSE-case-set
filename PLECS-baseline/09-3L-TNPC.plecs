@@ -1,5 +1,5 @@
 Plecs {
-  Name          "B-011-DOT"
+  Name          "TNPC09_DZ" 
   Version       "4.8"
   CircuitModel  "ContStateSpace"
   StartTime     "0.0"
@@ -6277,10 +6277,124 @@ Plecs {
             Show          off
           }
         }
+        Component {
+          Type          Reference
+          SrcComponent  "Components/Control/Discontinuous/Dead Zone"
+          Name          "DZ0"
+          Show          off
+          Position      [180, 135]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Frame         [-15, -15; 15, 15]
+          Parameter {
+            Variable      "lower"
+            Value         "-1e-12"
+            Show          off
+          }
+          Parameter {
+            Variable      "upper"
+            Value         "1e-12"
+            Show          off
+          }
+          Terminal {
+            Type          Input
+            Position      [-15, 0]
+            Direction     left
+          }
+          Terminal {
+            Type          Output
+            Position      [19, 0]
+            Direction     right
+          }
+        }
+        Component {
+          Type          Reference
+          SrcComponent  "Components/Control/Discontinuous/Dead Zone"
+          Name          "DZ1"
+          Show          off
+          Position      [180, 330]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Frame         [-15, -15; 15, 15]
+          Parameter {
+            Variable      "lower"
+            Value         "-1e-12"
+            Show          off
+          }
+          Parameter {
+            Variable      "upper"
+            Value         "1e-12"
+            Show          off
+          }
+          Terminal {
+            Type          Input
+            Position      [-15, 0]
+            Direction     left
+          }
+          Terminal {
+            Type          Output
+            Position      [19, 0]
+            Direction     right
+          }
+        }
+        Component {
+          Type          Reference
+          SrcComponent  "Components/Control/Discontinuous/Dead Zone"
+          Name          "DZ2"
+          Show          off
+          Position      [180, 530]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Frame         [-15, -15; 15, 15]
+          Parameter {
+            Variable      "lower"
+            Value         "-1e-12"
+            Show          off
+          }
+          Parameter {
+            Variable      "upper"
+            Value         "1e-12"
+            Show          off
+          }
+          Terminal {
+            Type          Input
+            Position      [-15, 0]
+            Direction     left
+          }
+          Terminal {
+            Type          Output
+            Position      [19, 0]
+            Direction     right
+          }
+        }
         Connection {
           Type          Signal
           SrcComponent  "Sine Wave6"
           SrcTerminal   1
+          DstComponent  "DZ0"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Sine Wave7"
+          SrcTerminal   1
+          DstComponent  "DZ1"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Sine Wave8"
+          SrcTerminal   1
+          DstComponent  "DZ2"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "DZ0"
+          SrcTerminal   2
           DstComponent  "Symmetrical PWM\n(3-Level)"
           DstTerminal   2
         }
@@ -6293,8 +6407,8 @@ Plecs {
         }
         Connection {
           Type          Signal
-          SrcComponent  "Sine Wave7"
-          SrcTerminal   1
+          SrcComponent  "DZ1"
+          SrcTerminal   2
           DstComponent  "Symmetrical PWM\n(3-Level)1"
           DstTerminal   2
         }
@@ -6307,8 +6421,8 @@ Plecs {
         }
         Connection {
           Type          Signal
-          SrcComponent  "Sine Wave8"
-          SrcTerminal   1
+          SrcComponent  "DZ2"
+          SrcTerminal   2
           DstComponent  "Symmetrical PWM\n(3-Level)2"
           DstTerminal   2
         }
