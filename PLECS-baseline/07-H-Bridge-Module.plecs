@@ -1,0 +1,2166 @@
+Plecs {
+  Name          "B-004-DOT"
+  Version       "4.8"
+  CircuitModel  "ContStateSpace"
+  StartTime     "0.0"
+  TimeSpan      "0.1"
+  Timeout       ""
+  Solver        "radau"
+  MaxStep       "1e-7"
+  InitStep      "-1"
+  FixedStep     "1e-3"
+  Refine        "1"
+  ZCStepSize    "1e-9"
+  RelTol        "1e-6"
+  AbsTol        "-1"
+  TurnOnThreshold "0"
+  NonIdealSwitchResistance "1"
+  SyncFixedStepTasks "2"
+  UseSingleCommonBaseRate "2"
+  LossVariableLimitExceededMsg "3"
+  NegativeSwitchLossMsg "3"
+  DivisionByZeroMsg "3"
+  DatatypeOverflowMsg "3"
+  DatatypeInheritanceConflictMsg "2"
+  ContSampleTimeConflictMsg "2"
+  StiffnessDetectionMsg "2"
+  MaxConsecutiveZCs "1000"
+  AlgebraicLoopWithStateMachineMsg "3"
+  AssertionAction "1"
+  FixedPointDatatypeOverride "1"
+  InitializationCommands "Test_time = 0.5; % End time of simulation (s)\n\n% G"
+"rid\nVin = 400; % Grid voltage (V)\nIopeak = 15; % Output Current[peak] (A)\n"
+"PF = 0.90 %Pawer Factor\n\n% Drive Control\nfr = 50 % reference frequency (Hz"
+")\nfs = 20000; % Carrier frequency (Hz)(switching frequency)\nM = 0.8 %modula"
+"tion index\nDT = 800e-9;% DeadTime[ns]\n\n\n\n\n% Device Parameter\nRon_init_"
+"HB_A = 0.008; %Ron (ohm)\n"
+  InitialState  "1"
+  SystemState   ""
+  TaskingMode   "1"
+  TaskConfigurations ""
+  CodeGenParameterInlining "2"
+  CodeGenFloatingPointFormat "2"
+  CodeGenAbsTimeUsageMsg "3"
+  CodeGenBaseName ""
+  CodeGenOutputDir ""
+  CodeGenExtraOpts ""
+  CodeGenTarget "Generic"
+  CodeGenTargetSettings ""
+  ExtendedMatrixPrecision "1"
+  MatrixSignificanceCheck "2"
+  RemoveUnusedStateSpaceOutputs "2"
+  EnableStateSpaceSplitting "2"
+  DisplayStateSpaceSplitting "1"
+  DiscretizationMethod "2"
+  ExternalModeSettings ""
+  AlgebraicLoopMethod "1"
+  AlgebraicLoopTolerance "1e-6"
+  ScriptsDialogGeometry ""
+  ScriptsDialogSplitterPos "0"
+  Schematic {
+    Location      [0, 31; 920, 716]
+    ZoomFactor    1.14435
+    SliderPosition [0, 0]
+    ShowBrowser   off
+    BrowserWidth  100
+    Component {
+      Type          Voltmeter
+      Name          "Vout"
+      Show          off
+      Position      [350, 215]
+      Direction     up
+      Flipped       off
+      LabelPosition westSouthwest
+    }
+    Component {
+      Type          Resistor
+      Name          "Rload"
+      Show          on
+      Position      [440, 185]
+      Direction     left
+      Flipped       off
+      LabelPosition north
+      Parameter {
+        Variable      "R"
+        Value         "(Vin*M*PF)/(Iopeak)"
+        Show          off
+      }
+    }
+    Component {
+      Type          Inductor
+      Name          "Lload"
+      Show          on
+      Position      [390, 185]
+      Direction     left
+      Flipped       off
+      LabelPosition north
+      Parameter {
+        Variable      "L"
+        Value         "((Vin*M)*(1-PF*PF)^0.5)/(2*3.14159*fr*Iopeak)"
+        Show          off
+      }
+      Parameter {
+        Variable      "i_init"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          DCVoltageSource
+      Name          "Vin"
+      Show          on
+      Position      [55, 185]
+      Direction     down
+      Flipped       on
+      LabelPosition east
+      Parameter {
+        Variable      "V"
+        Value         "Vin"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From1"
+      Show          off
+      Position      [120, 155]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "HS1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From2"
+      Show          off
+      Position      [245, 225]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "HS2"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From3"
+      Show          off
+      Position      [120, 215]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "LS1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From4"
+      Show          off
+      Position      [245, 285]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "LS2"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Ammeter
+      Name          "Am2"
+      Show          off
+      Position      [165, 95]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+    }
+    Component {
+      Type          Ammeter
+      Name          "Am3"
+      Show          off
+      Position      [290, 95]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+    }
+    Component {
+      Type          Subsystem
+      Name          "DOT247(HB)_1"
+      Show          on
+      Position      [165, 185]
+      Direction     up
+      Flipped       off
+      LabelPosition eastNortheast
+      Frame         [-20, -50; 20, 50]
+      SampleTime    "-1"
+      CodeGenDiscretizationMethod "2"
+      CodeGenTarget "Generic"
+      MaskType      "SiC Power Module (Half bridge)"
+      MaskDescription "Model Generated by ROHM\n"
+"All Rights Reserved\n"
+"Commercial Use or Resale Restricted\n"
+"\n"
+"Date: 21-Jan.-2026"
+      MaskDisplay   "Icon:line({0, 0, -10}, {-10,-20,-20})\n"
+"Icon:line({0, 0, -10}, {-20,-30,-30})\n"
+"Icon:line({0, 0, -10}, {-50,-40,-40})\n"
+"Icon:line({-10, -10}, {-17,-23})\n"
+"Icon:line({-10, -10}, {-27,-33})\n"
+"Icon:line({-10, -10}, {-37,-43})\n"
+"Icon:line({-15, -15}, {-20,-40})\n"
+"Icon:line({-15, -20}, {-30,-30})\n"
+"Icon:line({-4, -8, -4}, {-28,-30,-32})\n"
+"\n"
+"Icon:line({0, 10, 10}, {-16, -16, -24})\n"
+"Icon:line({10, 10, 0}, {-36, -44, -44})\n"
+"Icon:line({3, 17}, {-36, -36})\n"
+"Icon:line({10, 17, 3, 10}, {-36, -24, -24, -36})\n"
+"\n"
+"\n"
+"Icon:line({0, 0, -10}, {50,40,40})\n"
+"Icon:line({0, 0, -10}, {40,30,30})\n"
+"Icon:line({0, 0, -10}, {10,20,20})\n"
+"Icon:line({-10, -10}, {43,37})\n"
+"Icon:line({-10, -10}, {33,27})\n"
+"Icon:line({-10, -10}, {23,17})\n"
+"Icon:line({-15, -15}, {40,20})\n"
+"Icon:line({-15, -20}, {30,30})\n"
+"Icon:line({-4, -8, -4}, {32,30,28})\n"
+"\n"
+"\n"
+"Icon:line({0, 10, 10}, {16, 16, 24})\n"
+"Icon:line({10, 10, 0}, {36, 44, 44})\n"
+"Icon:line({3, 17}, {24, 24})\n"
+"Icon:line({10, 17, 3, 10}, {24, 36, 36, 24})\n"
+"\n"
+"\n"
+"Icon:line({0,0,0}, {9,-10,0})\n"
+"\n"
+"Icon:line({0, 20}, {0, 0})\n"
+"Icon:circle(0,0,1)"
+      MaskDisplayLang "2"
+      MaskIconFrame on
+      MaskIconOpaque on
+      MaskIconRotates on
+      Parameter {
+        Variable      "Ron_init_HB_A"
+        Prompt        "Initial_Ron"
+        Type          FreeText
+        Value         "Ron_init_HB_A"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Terminal {
+        Type          Port
+        Position      [25, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Port
+        Position      [0, 55]
+        Direction     down
+      }
+      Terminal {
+        Type          Input
+        Position      [-20, 30]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-20, -30]
+        Direction     left
+      }
+      Terminal {
+        Type          Port
+        Position      [0, -55]
+        Direction     up
+      }
+      Schematic {
+        Location      [716, 274; 1037, 630]
+        ZoomFactor    1
+        SliderPosition [0, 0]
+        ShowBrowser   off
+        BrowserWidth  100
+        Component {
+          Type          Port
+          Name          "OUT"
+          Show          on
+          Position      [250, 180]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "1"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "N"
+          Show          on
+          Position      [125, 305]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "2"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Input
+          Name          "VgL"
+          Show          on
+          Position      [90, 220]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "3"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Input
+          Name          "VgH"
+          Show          on
+          Position      [90, 145]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "4"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "P"
+          Show          on
+          Position      [125, 45]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "5"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Ammeter
+          Name          "Id_H"
+          Show          on
+          Position      [160, 80]
+          Direction     up
+          Flipped       off
+          LabelPosition west
+        }
+        Component {
+          Type          Ammeter
+          Name          "Id_L"
+          Show          on
+          Position      [160, 270]
+          Direction     up
+          Flipped       off
+          LabelPosition west
+        }
+        Component {
+          Type          Subsystem
+          Name          "FET_H"
+          Show          on
+          Position      [160, 145]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-20, -20; 20, 20]
+          SampleTime    "-1"
+          CodeGenDiscretizationMethod "2"
+          CodeGenTarget "Generic"
+          MaskDisplay   "Icon:line({0, 0, -10}, {20, 10, 10})\n"
+"Icon:line({0, 0, -10}, {10, 0, 0})\n"
+"Icon:line({0, 0, -10}, {-20, -10, -10})\n"
+"Icon:line({-10, -10}, {13, 7})\n"
+"Icon:line({-10, -10}, {3, -3})\n"
+"Icon:line({-10, -10}, {-7, -13})\n"
+"Icon:line({-15, -15}, {10, -10})\n"
+"Icon:line({-15, -20}, {0, 0})\n"
+"Icon:line({-4, -8, -4}, {2, 0, -2})\n"
+"Icon:line({12, 12, 0}, {6, 14, 14})\n"
+"Icon:line({5, 19}, {-6, -6})\n"
+"Icon:line({0, 12, 12}, {-14, -14, -6})\n"
+"Icon:line({12, 19, 5, 12}, {-6, 6, 6, -6})\n"
+          MaskDisplayLang "2"
+          MaskIconFrame off
+          MaskIconOpaque on
+          MaskIconRotates on
+          Terminal {
+            Type          Port
+            Position      [0, 25]
+            Direction     down
+          }
+          Terminal {
+            Type          Input
+            Position      [-20, 0]
+            Direction     left
+          }
+          Terminal {
+            Type          Port
+            Position      [0, -25]
+            Direction     up
+          }
+          Schematic {
+            Location      [1295, 328; 1786, 551]
+            ZoomFactor    1
+            SliderPosition [0, 0]
+            ShowBrowser   off
+            BrowserWidth  100
+            Component {
+              Type          MosfetWithDiode
+              Name          "FET_H"
+              Show          on
+              Position      [135, 115]
+              Direction     up
+              Flipped       off
+              LabelPosition east
+              Parameter {
+                Variable      "Ron"
+                Value         "Ron_init_HB_A"
+                Show          off
+              }
+              Parameter {
+                Variable      "s_init"
+                Value         "0"
+                Show          off
+              }
+              Parameter {
+                Variable      "thermal"
+                Value         ""
+                Show          off
+              }
+              Parameter {
+                Variable      "Rth"
+                Value         "0"
+                Show          off
+              }
+              Parameter {
+                Variable      "T_init"
+                Value         "25"
+                Show          off
+              }
+            }
+            Component {
+              Type          Goto
+              Name          "Goto1"
+              Show          off
+              Position      [125, 40]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Tag"
+                Value         "sw"
+                Show          off
+              }
+              Parameter {
+                Variable      "Visibility"
+                Value         "2"
+                Show          off
+              }
+            }
+            Component {
+              Type          Port
+              Name          "1"
+              Show          on
+              Position      [135, 155]
+              Direction     up
+              Flipped       off
+              LabelPosition east
+              Parameter {
+                Variable      "Index"
+                Value         "1"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Input
+              Name          "2"
+              Show          on
+              Position      [80, 115]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Index"
+                Value         "2"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Port
+              Name          "3"
+              Show          on
+              Position      [135, 75]
+              Direction     up
+              Flipped       on
+              LabelPosition east
+              Parameter {
+                Variable      "Index"
+                Value         "3"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Connection {
+              Type          Wire
+              SrcComponent  "1"
+              SrcTerminal   1
+              DstComponent  "FET_H"
+              DstTerminal   2
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "2"
+              SrcTerminal   1
+              Points        [100, 115]
+              Branch {
+                DstComponent  "FET_H"
+                DstTerminal   3
+              }
+              Branch {
+                Points        [100, 40]
+                DstComponent  "Goto1"
+                DstTerminal   1
+              }
+            }
+            Connection {
+              Type          Wire
+              SrcComponent  "FET_H"
+              SrcTerminal   1
+              DstComponent  "3"
+              DstTerminal   1
+            }
+          }
+        }
+        Component {
+          Type          Subsystem
+          Name          "FET_L"
+          Show          on
+          Position      [160, 220]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-20, -20; 20, 20]
+          SampleTime    "-1"
+          CodeGenDiscretizationMethod "2"
+          CodeGenTarget "Generic"
+          MaskDisplay   "Icon:line({0, 0, -10}, {20, 10, 10})\n"
+"Icon:line({0, 0, -10}, {10, 0, 0})\n"
+"Icon:line({0, 0, -10}, {-20, -10, -10})\n"
+"Icon:line({-10, -10}, {13, 7})\n"
+"Icon:line({-10, -10}, {3, -3})\n"
+"Icon:line({-10, -10}, {-7, -13})\n"
+"Icon:line({-15, -15}, {10, -10})\n"
+"Icon:line({-15, -20}, {0, 0})\n"
+"Icon:line({-4, -8, -4}, {2, 0, -2})\n"
+"Icon:line({12, 12, 0}, {6, 14, 14})\n"
+"Icon:line({5, 19}, {-6, -6})\n"
+"Icon:line({0, 12, 12}, {-14, -14, -6})\n"
+"Icon:line({12, 19, 5, 12}, {-6, 6, 6, -6})\n"
+          MaskDisplayLang "2"
+          MaskIconFrame off
+          MaskIconOpaque on
+          MaskIconRotates on
+          Terminal {
+            Type          Port
+            Position      [0, 25]
+            Direction     down
+          }
+          Terminal {
+            Type          Input
+            Position      [-20, 0]
+            Direction     left
+          }
+          Terminal {
+            Type          Port
+            Position      [0, -25]
+            Direction     up
+          }
+          Schematic {
+            Location      [1030, 567; 1664, 790]
+            ZoomFactor    1
+            SliderPosition [0, 0]
+            ShowBrowser   off
+            BrowserWidth  100
+            Component {
+              Type          MosfetWithDiode
+              Name          "FET_L"
+              Show          on
+              Position      [135, 120]
+              Direction     up
+              Flipped       off
+              LabelPosition east
+              Parameter {
+                Variable      "Ron"
+                Value         "Ron_init_HB_A"
+                Show          off
+              }
+              Parameter {
+                Variable      "s_init"
+                Value         "0"
+                Show          off
+              }
+              Parameter {
+                Variable      "thermal"
+                Value         ""
+                Show          off
+              }
+              Parameter {
+                Variable      "Rth"
+                Value         "0"
+                Show          off
+              }
+              Parameter {
+                Variable      "T_init"
+                Value         "25"
+                Show          off
+              }
+            }
+            Component {
+              Type          Goto
+              Name          "Goto"
+              Show          off
+              Position      [115, 85]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Tag"
+                Value         "sw"
+                Show          off
+              }
+              Parameter {
+                Variable      "Visibility"
+                Value         "2"
+                Show          off
+              }
+            }
+            Component {
+              Type          Port
+              Name          "1"
+              Show          on
+              Position      [135, 160]
+              Direction     up
+              Flipped       off
+              LabelPosition east
+              Parameter {
+                Variable      "Index"
+                Value         "1"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Input
+              Name          "2"
+              Show          on
+              Position      [75, 120]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Index"
+                Value         "2"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Port
+              Name          "3"
+              Show          on
+              Position      [135, 65]
+              Direction     up
+              Flipped       on
+              LabelPosition east
+              Parameter {
+                Variable      "Index"
+                Value         "3"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Connection {
+              Type          Wire
+              SrcComponent  "FET_L"
+              SrcTerminal   2
+              DstComponent  "1"
+              DstTerminal   1
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "2"
+              SrcTerminal   1
+              Points        [95, 120]
+              Branch {
+                DstComponent  "FET_L"
+                DstTerminal   3
+              }
+              Branch {
+                DstComponent  "Goto"
+                DstTerminal   1
+              }
+            }
+            Connection {
+              Type          Wire
+              SrcComponent  "3"
+              SrcTerminal   1
+              DstComponent  "FET_L"
+              DstTerminal   1
+            }
+          }
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "P"
+          SrcTerminal   1
+          Points        [160, 45]
+          DstComponent  "Id_H"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "Id_L"
+          SrcTerminal   2
+          Points        [160, 305]
+          DstComponent  "N"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "FET_H"
+          SrcTerminal   3
+          DstComponent  "Id_H"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "FET_L"
+          SrcTerminal   1
+          DstComponent  "Id_L"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "VgL"
+          SrcTerminal   1
+          DstComponent  "FET_L"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "VgH"
+          SrcTerminal   1
+          DstComponent  "FET_H"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "FET_L"
+          SrcTerminal   3
+          Points        [160, 180]
+          Branch {
+            DstComponent  "OUT"
+            DstTerminal   1
+          }
+          Branch {
+            DstComponent  "FET_H"
+            DstTerminal   1
+          }
+        }
+      }
+      MaskProbe {
+        Name          "Voltage_H"
+        Probe {
+          Component     "FET_H"
+          Path          "FET_H"
+          Signals       {"Device voltage"}
+        }
+      }
+      MaskProbe {
+        Name          "Voltage_L"
+        Probe {
+          Component     "FET_L"
+          Path          "FET_L"
+          Signals       {"Device voltage"}
+        }
+      }
+      MaskProbe {
+        Name          "Current_H"
+        Probe {
+          Component     "Id_H"
+          Path          ""
+          Signals       {"Measured current"}
+        }
+      }
+      MaskProbe {
+        Name          "Current_L"
+        Probe {
+          Component     "Id_L"
+          Path          ""
+          Signals       {"Measured current"}
+        }
+      }
+      MaskProbe {
+        Name          "Gate_H"
+        Probe {
+          Component     "FET_H"
+          Path          "FET_H"
+          Signals       {"Device gate input"}
+        }
+      }
+      MaskProbe {
+        Name          "Gate_L"
+        Probe {
+          Component     "FET_L"
+          Path          "FET_L"
+          Signals       {"Device gate input"}
+        }
+      }
+    }
+    Component {
+      Type          Subsystem
+      Name          "DOT247(HB)_2"
+      Show          on
+      Position      [290, 255]
+      Direction     up
+      Flipped       off
+      LabelPosition eastNortheast
+      Frame         [-20, -50; 20, 50]
+      SampleTime    "-1"
+      CodeGenDiscretizationMethod "2"
+      CodeGenTarget "Generic"
+      MaskType      "SiC Power Module (Half bridge)"
+      MaskDescription "Model Generated by ROHM\n"
+"All Rights Reserved\n"
+"Commercial Use or Resale Restricted\n"
+"\n"
+"Date: 21-Jan.-2026"
+      MaskDisplay   "Icon:line({0, 0, -10}, {-10,-20,-20})\n"
+"Icon:line({0, 0, -10}, {-20,-30,-30})\n"
+"Icon:line({0, 0, -10}, {-50,-40,-40})\n"
+"Icon:line({-10, -10}, {-17,-23})\n"
+"Icon:line({-10, -10}, {-27,-33})\n"
+"Icon:line({-10, -10}, {-37,-43})\n"
+"Icon:line({-15, -15}, {-20,-40})\n"
+"Icon:line({-15, -20}, {-30,-30})\n"
+"Icon:line({-4, -8, -4}, {-28,-30,-32})\n"
+"\n"
+"Icon:line({0, 10, 10}, {-16, -16, -24})\n"
+"Icon:line({10, 10, 0}, {-36, -44, -44})\n"
+"Icon:line({3, 17}, {-36, -36})\n"
+"Icon:line({10, 17, 3, 10}, {-36, -24, -24, -36})\n"
+"\n"
+"\n"
+"Icon:line({0, 0, -10}, {50,40,40})\n"
+"Icon:line({0, 0, -10}, {40,30,30})\n"
+"Icon:line({0, 0, -10}, {10,20,20})\n"
+"Icon:line({-10, -10}, {43,37})\n"
+"Icon:line({-10, -10}, {33,27})\n"
+"Icon:line({-10, -10}, {23,17})\n"
+"Icon:line({-15, -15}, {40,20})\n"
+"Icon:line({-15, -20}, {30,30})\n"
+"Icon:line({-4, -8, -4}, {32,30,28})\n"
+"\n"
+"\n"
+"Icon:line({0, 10, 10}, {16, 16, 24})\n"
+"Icon:line({10, 10, 0}, {36, 44, 44})\n"
+"Icon:line({3, 17}, {24, 24})\n"
+"Icon:line({10, 17, 3, 10}, {24, 36, 36, 24})\n"
+"\n"
+"\n"
+"Icon:line({0,0,0}, {9,-10,0})\n"
+"\n"
+"Icon:line({0, 20}, {0, 0})\n"
+"Icon:circle(0,0,1)"
+      MaskDisplayLang "2"
+      MaskIconFrame on
+      MaskIconOpaque on
+      MaskIconRotates on
+      Parameter {
+        Variable      "Ron_init_HB_A"
+        Prompt        "Initial_Ron"
+        Type          FreeText
+        Value         "Ron_init_HB_A"
+        Show          off
+        Tunable       off
+        TabName       ""
+      }
+      Terminal {
+        Type          Port
+        Position      [25, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Port
+        Position      [0, 55]
+        Direction     down
+      }
+      Terminal {
+        Type          Input
+        Position      [-20, 30]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-20, -30]
+        Direction     left
+      }
+      Terminal {
+        Type          Port
+        Position      [0, -55]
+        Direction     up
+      }
+      Schematic {
+        Location      [716, 274; 1037, 630]
+        ZoomFactor    1
+        SliderPosition [0, 0]
+        ShowBrowser   off
+        BrowserWidth  100
+        Component {
+          Type          Port
+          Name          "OUT"
+          Show          on
+          Position      [250, 180]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "1"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "N"
+          Show          on
+          Position      [125, 305]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "2"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Input
+          Name          "VgL"
+          Show          on
+          Position      [90, 220]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "3"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Input
+          Name          "VgH"
+          Show          on
+          Position      [90, 145]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "4"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "P"
+          Show          on
+          Position      [125, 45]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "5"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Ammeter
+          Name          "Id_H"
+          Show          on
+          Position      [160, 80]
+          Direction     up
+          Flipped       off
+          LabelPosition west
+        }
+        Component {
+          Type          Ammeter
+          Name          "Id_L"
+          Show          on
+          Position      [160, 270]
+          Direction     up
+          Flipped       off
+          LabelPosition west
+        }
+        Component {
+          Type          Subsystem
+          Name          "FET_H"
+          Show          on
+          Position      [160, 145]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-20, -20; 20, 20]
+          SampleTime    "-1"
+          CodeGenDiscretizationMethod "2"
+          CodeGenTarget "Generic"
+          MaskDisplay   "Icon:line({0, 0, -10}, {20, 10, 10})\n"
+"Icon:line({0, 0, -10}, {10, 0, 0})\n"
+"Icon:line({0, 0, -10}, {-20, -10, -10})\n"
+"Icon:line({-10, -10}, {13, 7})\n"
+"Icon:line({-10, -10}, {3, -3})\n"
+"Icon:line({-10, -10}, {-7, -13})\n"
+"Icon:line({-15, -15}, {10, -10})\n"
+"Icon:line({-15, -20}, {0, 0})\n"
+"Icon:line({-4, -8, -4}, {2, 0, -2})\n"
+"Icon:line({12, 12, 0}, {6, 14, 14})\n"
+"Icon:line({5, 19}, {-6, -6})\n"
+"Icon:line({0, 12, 12}, {-14, -14, -6})\n"
+"Icon:line({12, 19, 5, 12}, {-6, 6, 6, -6})\n"
+          MaskDisplayLang "2"
+          MaskIconFrame off
+          MaskIconOpaque on
+          MaskIconRotates on
+          Terminal {
+            Type          Port
+            Position      [0, 25]
+            Direction     down
+          }
+          Terminal {
+            Type          Input
+            Position      [-20, 0]
+            Direction     left
+          }
+          Terminal {
+            Type          Port
+            Position      [0, -25]
+            Direction     up
+          }
+          Schematic {
+            Location      [1295, 328; 1786, 551]
+            ZoomFactor    1
+            SliderPosition [0, 0]
+            ShowBrowser   off
+            BrowserWidth  100
+            Component {
+              Type          MosfetWithDiode
+              Name          "FET_H"
+              Show          on
+              Position      [135, 115]
+              Direction     up
+              Flipped       off
+              LabelPosition east
+              Parameter {
+                Variable      "Ron"
+                Value         "Ron_init_HB_A"
+                Show          off
+              }
+              Parameter {
+                Variable      "s_init"
+                Value         "0"
+                Show          off
+              }
+              Parameter {
+                Variable      "thermal"
+                Value         ""
+                Show          off
+              }
+              Parameter {
+                Variable      "Rth"
+                Value         "0"
+                Show          off
+              }
+              Parameter {
+                Variable      "T_init"
+                Value         "25"
+                Show          off
+              }
+            }
+            Component {
+              Type          Goto
+              Name          "Goto1"
+              Show          off
+              Position      [125, 40]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Tag"
+                Value         "sw"
+                Show          off
+              }
+              Parameter {
+                Variable      "Visibility"
+                Value         "2"
+                Show          off
+              }
+            }
+            Component {
+              Type          Port
+              Name          "1"
+              Show          on
+              Position      [135, 155]
+              Direction     up
+              Flipped       off
+              LabelPosition east
+              Parameter {
+                Variable      "Index"
+                Value         "1"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Input
+              Name          "2"
+              Show          on
+              Position      [80, 115]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Index"
+                Value         "2"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Port
+              Name          "3"
+              Show          on
+              Position      [135, 75]
+              Direction     up
+              Flipped       on
+              LabelPosition east
+              Parameter {
+                Variable      "Index"
+                Value         "3"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Connection {
+              Type          Wire
+              SrcComponent  "1"
+              SrcTerminal   1
+              DstComponent  "FET_H"
+              DstTerminal   2
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "2"
+              SrcTerminal   1
+              Points        [100, 115]
+              Branch {
+                DstComponent  "FET_H"
+                DstTerminal   3
+              }
+              Branch {
+                Points        [100, 40]
+                DstComponent  "Goto1"
+                DstTerminal   1
+              }
+            }
+            Connection {
+              Type          Wire
+              SrcComponent  "FET_H"
+              SrcTerminal   1
+              DstComponent  "3"
+              DstTerminal   1
+            }
+          }
+        }
+        Component {
+          Type          Subsystem
+          Name          "FET_L"
+          Show          on
+          Position      [160, 220]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-20, -20; 20, 20]
+          SampleTime    "-1"
+          CodeGenDiscretizationMethod "2"
+          CodeGenTarget "Generic"
+          MaskDisplay   "Icon:line({0, 0, -10}, {20, 10, 10})\n"
+"Icon:line({0, 0, -10}, {10, 0, 0})\n"
+"Icon:line({0, 0, -10}, {-20, -10, -10})\n"
+"Icon:line({-10, -10}, {13, 7})\n"
+"Icon:line({-10, -10}, {3, -3})\n"
+"Icon:line({-10, -10}, {-7, -13})\n"
+"Icon:line({-15, -15}, {10, -10})\n"
+"Icon:line({-15, -20}, {0, 0})\n"
+"Icon:line({-4, -8, -4}, {2, 0, -2})\n"
+"Icon:line({12, 12, 0}, {6, 14, 14})\n"
+"Icon:line({5, 19}, {-6, -6})\n"
+"Icon:line({0, 12, 12}, {-14, -14, -6})\n"
+"Icon:line({12, 19, 5, 12}, {-6, 6, 6, -6})\n"
+          MaskDisplayLang "2"
+          MaskIconFrame off
+          MaskIconOpaque on
+          MaskIconRotates on
+          Terminal {
+            Type          Port
+            Position      [0, 25]
+            Direction     down
+          }
+          Terminal {
+            Type          Input
+            Position      [-20, 0]
+            Direction     left
+          }
+          Terminal {
+            Type          Port
+            Position      [0, -25]
+            Direction     up
+          }
+          Schematic {
+            Location      [1030, 567; 1664, 790]
+            ZoomFactor    1
+            SliderPosition [0, 0]
+            ShowBrowser   off
+            BrowserWidth  100
+            Component {
+              Type          MosfetWithDiode
+              Name          "FET_L"
+              Show          on
+              Position      [135, 120]
+              Direction     up
+              Flipped       off
+              LabelPosition east
+              Parameter {
+                Variable      "Ron"
+                Value         "Ron_init_HB_A"
+                Show          off
+              }
+              Parameter {
+                Variable      "s_init"
+                Value         "0"
+                Show          off
+              }
+              Parameter {
+                Variable      "thermal"
+                Value         ""
+                Show          off
+              }
+              Parameter {
+                Variable      "Rth"
+                Value         "0"
+                Show          off
+              }
+              Parameter {
+                Variable      "T_init"
+                Value         "25"
+                Show          off
+              }
+            }
+            Component {
+              Type          Goto
+              Name          "Goto"
+              Show          off
+              Position      [115, 85]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Tag"
+                Value         "sw"
+                Show          off
+              }
+              Parameter {
+                Variable      "Visibility"
+                Value         "2"
+                Show          off
+              }
+            }
+            Component {
+              Type          Port
+              Name          "1"
+              Show          on
+              Position      [135, 160]
+              Direction     up
+              Flipped       off
+              LabelPosition east
+              Parameter {
+                Variable      "Index"
+                Value         "1"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Input
+              Name          "2"
+              Show          on
+              Position      [75, 120]
+              Direction     right
+              Flipped       off
+              LabelPosition south
+              Parameter {
+                Variable      "Index"
+                Value         "2"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Port
+              Name          "3"
+              Show          on
+              Position      [135, 65]
+              Direction     up
+              Flipped       on
+              LabelPosition east
+              Parameter {
+                Variable      "Index"
+                Value         "3"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Connection {
+              Type          Wire
+              SrcComponent  "FET_L"
+              SrcTerminal   2
+              DstComponent  "1"
+              DstTerminal   1
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "2"
+              SrcTerminal   1
+              Points        [95, 120]
+              Branch {
+                DstComponent  "FET_L"
+                DstTerminal   3
+              }
+              Branch {
+                DstComponent  "Goto"
+                DstTerminal   1
+              }
+            }
+            Connection {
+              Type          Wire
+              SrcComponent  "3"
+              SrcTerminal   1
+              DstComponent  "FET_L"
+              DstTerminal   1
+            }
+          }
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "P"
+          SrcTerminal   1
+          Points        [160, 45]
+          DstComponent  "Id_H"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "Id_L"
+          SrcTerminal   2
+          Points        [160, 305]
+          DstComponent  "N"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "FET_H"
+          SrcTerminal   3
+          DstComponent  "Id_H"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "FET_L"
+          SrcTerminal   1
+          DstComponent  "Id_L"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "VgL"
+          SrcTerminal   1
+          DstComponent  "FET_L"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "VgH"
+          SrcTerminal   1
+          DstComponent  "FET_H"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "FET_L"
+          SrcTerminal   3
+          Points        [160, 180]
+          Branch {
+            DstComponent  "OUT"
+            DstTerminal   1
+          }
+          Branch {
+            DstComponent  "FET_H"
+            DstTerminal   1
+          }
+        }
+      }
+      MaskProbe {
+        Name          "Voltage_H"
+        Probe {
+          Component     "FET_H"
+          Path          "FET_H"
+          Signals       {"Device voltage"}
+        }
+      }
+      MaskProbe {
+        Name          "Voltage_L"
+        Probe {
+          Component     "FET_L"
+          Path          "FET_L"
+          Signals       {"Device voltage"}
+        }
+      }
+      MaskProbe {
+        Name          "Current_H"
+        Probe {
+          Component     "Id_H"
+          Path          ""
+          Signals       {"Measured current"}
+        }
+      }
+      MaskProbe {
+        Name          "Current_L"
+        Probe {
+          Component     "Id_L"
+          Path          ""
+          Signals       {"Measured current"}
+        }
+      }
+      MaskProbe {
+        Name          "Gate_H"
+        Probe {
+          Component     "FET_H"
+          Path          "FET_H"
+          Signals       {"Device gate input"}
+        }
+      }
+      MaskProbe {
+        Name          "Gate_L"
+        Probe {
+          Component     "FET_L"
+          Path          "FET_L"
+          Signals       {"Device gate input"}
+        }
+      }
+    }
+    Component {
+      Type          Subsystem
+      Name          "PWMController"
+      Show          off
+      Position      [410, 360]
+      Direction     up
+      Flipped       off
+      LabelPosition none
+      Frame         [-50, -35; 50, 35]
+      SampleTime    "-1"
+      CodeGenDiscretizationMethod "2"
+      CodeGenTarget "Generic"
+      MaskDisplayLang "2"
+      MaskIconFrame on
+      MaskIconOpaque off
+      MaskIconRotates on
+      Schematic {
+        Location      [960, 456; 1408, 685]
+        ZoomFactor    1
+        SliderPosition [0, 0]
+        ShowBrowser   off
+        BrowserWidth  100
+        Component {
+          Type          Goto
+          Name          "Goto1"
+          Show          off
+          Position      [330, 80]
+          Direction     right
+          Flipped       off
+          LabelPosition northeast
+          Parameter {
+            Variable      "Tag"
+            Value         "HS1"
+            Show          off
+          }
+          Parameter {
+            Variable      "Visibility"
+            Value         "1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Goto
+          Name          "Goto3"
+          Show          off
+          Position      [330, 170]
+          Direction     right
+          Flipped       off
+          LabelPosition northeast
+          Parameter {
+            Variable      "Tag"
+            Value         "LS1"
+            Show          off
+          }
+          Parameter {
+            Variable      "Visibility"
+            Value         "1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Goto
+          Name          "Goto4"
+          Show          off
+          Position      [330, 110]
+          Direction     right
+          Flipped       off
+          LabelPosition northeast
+          Parameter {
+            Variable      "Tag"
+            Value         "LS2"
+            Show          off
+          }
+          Parameter {
+            Variable      "Visibility"
+            Value         "1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Goto
+          Name          "Goto2"
+          Show          off
+          Position      [330, 140]
+          Direction     right
+          Flipped       off
+          LabelPosition eastNortheast
+          Parameter {
+            Variable      "Tag"
+            Value         "HS2"
+            Show          off
+          }
+          Parameter {
+            Variable      "Visibility"
+            Value         "1"
+            Show          off
+          }
+        }
+        Component {
+          Type          TriangleGenerator
+          Name          "Carrier"
+          Show          on
+          Position      [70, 155]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Min"
+            Value         "-1"
+            Show          off
+          }
+          Parameter {
+            Variable      "Max"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "f"
+            Value         "fs"
+            Show          off
+          }
+          Parameter {
+            Variable      "DutyCycle"
+            Value         "0.5"
+            Show          off
+          }
+          Parameter {
+            Variable      "Delay"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          SineGenerator
+          Name          "refrence"
+          Show          on
+          Position      [70, 85]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Amplitude"
+            Value         "M"
+            Show          off
+          }
+          Parameter {
+            Variable      "Bias"
+            Value         "0"
+            Show          off
+          }
+          Parameter {
+            Variable      "Frequency"
+            Value         "fr"
+            Show          off
+          }
+          Parameter {
+            Variable      "Phase"
+            Value         "0"
+            Show          off
+          }
+          Parameter {
+            Variable      "Units"
+            Value         "2"
+            Show          off
+          }
+        }
+        Component {
+          Type          Comparator
+          Name          "Comparator"
+          Show          off
+          Position      [135, 90]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+        }
+        Component {
+          Type          Comparator
+          Name          "Comparator1"
+          Show          off
+          Position      [135, 160]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+        }
+        Component {
+          Type          Reference
+          SrcComponent  "Components/Control/Delays/Pulse Delay"
+          Name          "Deadtime"
+          Show          on
+          Position      [205, 125]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Frame         [-15, -15; 15, 15]
+          Parameter {
+            Variable      "T_d"
+            Value         "DT"
+            Show          off
+          }
+          Parameter {
+            Variable      "y_init"
+            Value         "0"
+            Show          off
+          }
+          Parameter {
+            Variable      "buffer_size"
+            Value         "1024"
+            Show          off
+          }
+          Terminal {
+            Type          Output
+            Position      [19, 0]
+            Direction     right
+          }
+          Terminal {
+            Type          Input
+            Position      [-15, 0]
+            Direction     left
+          }
+        }
+        Component {
+          Type          LogicalOperator
+          Name          "Logical\nOperator"
+          Show          off
+          Position      [280, 95]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Operator"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "Inputs"
+            Value         "2"
+            Show          off
+          }
+        }
+        Component {
+          Type          LogicalOperator
+          Name          "Logical\nOperator1"
+          Show          off
+          Position      [280, 155]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Operator"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "Inputs"
+            Value         "2"
+            Show          off
+          }
+        }
+        Component {
+          Type          SignalMux
+          Name          "CMux2"
+          Show          off
+          Position      [170, 125]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Width"
+            Value         "2"
+            Show          off
+          }
+        }
+        Component {
+          Type          SignalDemux
+          Name          "Demux3"
+          Show          off
+          Position      [245, 125]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "Width"
+            Value         "2"
+            Show          off
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Carrier"
+          SrcTerminal   1
+          Points        [105, 155]
+          Branch {
+            DstComponent  "Comparator1"
+            DstTerminal   1
+          }
+          Branch {
+            DstComponent  "Comparator"
+            DstTerminal   2
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "refrence"
+          SrcTerminal   1
+          Points        [100, 85]
+          Branch {
+            DstComponent  "Comparator"
+            DstTerminal   1
+          }
+          Branch {
+            Points        [100, 165]
+            DstComponent  "Comparator1"
+            DstTerminal   2
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Logical\nOperator1"
+          SrcTerminal   1
+          Points        [310, 155]
+          Branch {
+            DstComponent  "Goto2"
+            DstTerminal   1
+          }
+          Branch {
+            DstComponent  "Goto3"
+            DstTerminal   1
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "CMux2"
+          SrcTerminal   1
+          DstComponent  "Deadtime"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Comparator"
+          SrcTerminal   3
+          Points        [155, 90]
+          Branch {
+            DstComponent  "Logical\nOperator"
+            DstTerminal   2
+          }
+          Branch {
+            DstComponent  "CMux2"
+            DstTerminal   2
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Deadtime"
+          SrcTerminal   1
+          DstComponent  "Demux3"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Demux3"
+          SrcTerminal   2
+          DstComponent  "Logical\nOperator"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Demux3"
+          SrcTerminal   3
+          DstComponent  "Logical\nOperator1"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Comparator1"
+          SrcTerminal   3
+          Points        [155, 160]
+          Branch {
+            DstComponent  "CMux2"
+            DstTerminal   3
+          }
+          Branch {
+            DstComponent  "Logical\nOperator1"
+            DstTerminal   3
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Logical\nOperator"
+          SrcTerminal   1
+          Points        [310, 95]
+          Branch {
+            DstComponent  "Goto1"
+            DstTerminal   1
+          }
+          Branch {
+            DstComponent  "Goto4"
+            DstTerminal   1
+          }
+        }
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Lload"
+      SrcTerminal   2
+      DstComponent  "Rload"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Vin"
+      SrcTerminal   2
+      Points        [55, 335; 165, 335]
+      Branch {
+        DstComponent  "DOT247(HB)_1"
+        DstTerminal   2
+      }
+      Branch {
+        Points        [290, 335]
+        DstComponent  "DOT247(HB)_2"
+        DstTerminal   2
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "DOT247(HB)_2"
+      SrcTerminal   5
+      DstComponent  "Am3"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Lload"
+      SrcTerminal   1
+      Points        [350, 185]
+      Branch {
+        DstComponent  "Vout"
+        DstTerminal   1
+      }
+      Branch {
+        DstComponent  "DOT247(HB)_1"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Am2"
+      SrcTerminal   2
+      DstComponent  "DOT247(HB)_1"
+      DstTerminal   5
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From4"
+      SrcTerminal   1
+      DstComponent  "DOT247(HB)_2"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From2"
+      SrcTerminal   1
+      DstComponent  "DOT247(HB)_2"
+      DstTerminal   4
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From3"
+      SrcTerminal   1
+      DstComponent  "DOT247(HB)_1"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From1"
+      SrcTerminal   1
+      DstComponent  "DOT247(HB)_1"
+      DstTerminal   4
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Am2"
+      SrcTerminal   1
+      Points        [165, 55]
+      Branch {
+        Points        [55, 55]
+        DstComponent  "Vin"
+        DstTerminal   1
+      }
+      Branch {
+        Points        [290, 55]
+        DstComponent  "Am3"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Rload"
+      SrcTerminal   2
+      Points        [470, 185; 470, 255; 350, 255]
+      Branch {
+        DstComponent  "DOT247(HB)_2"
+        DstTerminal   1
+      }
+      Branch {
+        DstComponent  "Vout"
+        DstTerminal   2
+      }
+    }
+    Annotation {
+      Name          "<html><body>\n<p><span style=\" font-size:18px; font-weig"
+"ht:700; color:#000000;\">Leg1</span></p></body></html>"
+      Position      [130, 115]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p><span style=\" font-size:18px; font-weig"
+"ht:700; color:#000000;\">Leg2</span></p></body></html>"
+      Position      [240, 200]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\"><span style=\" font-siz"
+"e:13px; font-weight:700;\">PWM</span></p>\n<p><span style=\" font-size:13px; "
+"font-weight:700;\">Controller</span></p></body></html>"
+      Position      [410, 360]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p><span style=\" font-size:14px; color:#00"
+"0000;\">&quot;Switching Frequency&quot;</span></p>\n<p><span style=\" font-si"
+"ze:14px; color:#000000;\">&quot;Dead Time&quot;</span></p>\n<p><span style=\""
+" font-size:14px; color:#000000;\">&quot;Modulation Factor&quot;</span></p></b"
+"ody></html>"
+      Position      [535, 360]
+    } 
+  }
+  Analysis {
+    Type          SteadyStateAnalysis
+    Name          "SSA"
+    OperatingPoint "1"
+    TimeSpan      "-1"
+    StartTime     "0"
+    Tolerance     "1e-4"
+    MaxIter       "20"
+    JacobianPerturbation "1e-4"
+    JacobianCalculation "2"
+    InitCycles    "0"
+    ShowCycles    "2"
+    MaxNumberOfThreads "-1"
+  }
+}
