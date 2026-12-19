@@ -1,10 +1,10 @@
 # PLECS Examples 基准测试（Radau，最大步长 1 µs）
 
-**61 个模型全部跑到 100 ms**，累计仿真时长 6.10 s，计算耗时 **264.502 s**，同名 CSV 合计 **738.26 MB**。耗时最长的是 statcom_cascaded_h_bridge_converter，用时 49.092 s。
+**62 个模型全部跑到 100 ms**，累计仿真时长 6.20 s，计算耗时 **295.578 s**，同名 CSV 合计 **796.49 MB**。耗时最长的是 statcom_cascaded_h_bridge_converter，用时 49.092 s。
 
 ## 统一配置与计时方法
 
-- Windows 上使用 PLECS Standalone 4.8.2，连续状态空间、Radau 刚性变步长，最大步长 1 µs，RelTol 为 1e-5，AbsTol 和 InitStep 自动，Refine 为 1，过零步长 1 ns。全桥串联谐振模型的导通阈值调整为 0 V，其余模型保留原值。HVDC 和微电网不在本轮范围。
+- Windows 上使用 PLECS Standalone 4.8.2，连续状态空间、Radau 刚性变步长，最大步长 1 µs，RelTol 为 1e-5，AbsTol 和 InitStep 自动，Refine 为 1，过零步长 1 ns。全桥串联谐振模型的导通阈值调整为 0 V，其余模型保留原值。本轮包含孤岛微电网，未纳入 HVDC。
 - 从 0 到 100 ms 每隔 1 µs 采样，各文件含 100,001 行数据。前 7 个成功导出的模型直接运行到 100 ms。为避免部分原生输出遗漏末点，其余导出调用将终止时间延后 1 ps，模型文件仍设为 100 ms。CSV 最后一个采样点均为 100 ms，无外推补点。
 - 串行单次计时，从调用 plecs.simulate 到返回，包含 PLECS 原生 CSV 写入。加载模型、合并各观测端口文件和回读校验不计时。仅累计成功的基准运行。1 MB = 1,000,000 字节。
 - 沿用上一轮观测通道，时间列不计入通道数。逐份核对表头、通道数、全部时间点和信号有限性。全零通道单列提示。完成仅表示仿真和数据完整，不能据此判定稳态或波形精度。缺少独立长时仿真数据，未估算 2% 稳态时间。
@@ -41,6 +41,7 @@
 | [half_bridge_llc_converter_with_analysis_tools](./half_bridge_llc_converter_with_analysis_tools.plecs) | 完成 | 100 | 4 | [9.67](./half_bridge_llc_converter_with_analysis_tools.csv) | 7.909 |
 | [inverter_with_cscript_based_modulator](./inverter_with_cscript_based_modulator.plecs) | 完成 | 100 | 4 | [6.61](./inverter_with_cscript_based_modulator.csv) | 2.138 |
 | [low_pass_filter_circuits](./low_pass_filter_circuits.plecs) | 完成 | 100 | 4 | [6.26](./low_pass_filter_circuits.csv) | 1.295 |
+| [microgrid_in_island_operation](./microgrid_in_island_operation.plecs) | 完成，含全零 | 100 | 34 | [58.23](./microgrid_in_island_operation.csv) | 31.076 |
 | [multiphase_synchronous_buck_converter](./multiphase_synchronous_buck_converter.plecs) | 完成 | 100 | 4 | [9.67](./multiphase_synchronous_buck_converter.csv) | 9.232 |
 | [npc_converter](./npc_converter.plecs) | 完成 | 100 | 12 | [20.00](./npc_converter.csv) | 9.776 |
 | [operational_amplifier_circuits](./operational_amplifier_circuits.plecs) | 完成 | 100 | 6 | [12.23](./operational_amplifier_circuits.csv) | 1.898 |
@@ -74,21 +75,22 @@
 | [voltage_source_inverter_with_pre_charge](./voltage_source_inverter_with_pre_charge.plecs) | 完成 | 100 | 8 | [11.32](./voltage_source_inverter_with_pre_charge.csv) | 3.904 |
 | [watkins_johnson_converter](./watkins_johnson_converter.plecs) | 完成 | 100 | 3 | [5.94](./watkins_johnson_converter.csv) | 1.123 |
 | [z_source_inverter](./z_source_inverter.plecs) | 完成，含全零 | 100 | 28 | [41.53](./z_source_inverter.csv) | 9.987 |
-| **合计** | **61/61 完成** | **6,100** | **389** | **738.26** | **264.502** |
+| **合计** | **62/62 完成** | **6,200** | **423** | **796.49** | **295.578** |
 
 ## 全桥串联谐振模型复测
 
 [全桥串联谐振模型](./resonant_full_bridge_slr_converter.plecs)在原导通阈值 1e-4 V 下换相时，Cs1 和 Cs2 的电压出现不连续。仅将模型的 TurnOnThreshold 改为 0 V 后重新运行，仿真正常到达 100 ms。
 
-[本次 CSV](./resonant_full_bridge_slr_converter.csv) 含 8 个信号通道、100,001 个采样点，所有信号值有限，各通道绝对峰值均大于零。文件与先前零阈值诊断波形逐字节一致。合计只计入本次成功运行，其他 60 个案例沿用上次结果。
+[本次 CSV](./resonant_full_bridge_slr_converter.csv) 含 8 个信号通道、100,001 个采样点，所有信号值有限，各通道绝对峰值均大于零。文件与先前零阈值诊断波形逐字节一致。该模型仅计入调整阈值后的成功运行。
 
 ## 波形检查
 
 以下 3 个模型的所有观测通道在本次采样点上均为常数。`frequency_response_of_passive_circuit`、`vector_circuit`、`vectorization`。
 
-4 个模型含 6 路全零信号，使用前需确认激励和观测量。
+5 个模型共含 8 路全零信号。
 
 - frequency_response_of_passive_circuit 的全零信号为 `Response:1[1] Vm1:Measured voltage`。
+- microgrid_in_island_operation 的两路使能信号 `enable:1[1] Step` 和 `enable1:1[1] Step1` 分别在 1 s、10 s 动作。100 ms 启动窗口内两路均为零，符合预期。该窗口未覆盖下垂控制和上层控制投入后的响应。
 - single_phase_active_filter 的全零信号为 `Power:3[1] Moving  Average`、`Voltage & \nCurrent:6[1] i_Inj:Measured current`。
 - single_phase_pv_inverter_with_partial_shading 的全零信号为 `Grid:2[1] GridSource:Source current`、`Grid:3[1] GridSource:Source power`。
 - z_source_inverter 的全零信号为 `iabc,idq:2[4] iq reference:Output`。
